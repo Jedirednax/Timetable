@@ -1,8 +1,10 @@
-﻿namespace VarsityCalender.Modles
+﻿using System.Collections.ObjectModel;
+
+namespace Timetable
 {
     public class Module
     {
-        public static List<Module> modules = new List<Module>();
+        public static List<Module> Modules = new List<Module>();
         public string ModuleCode { get; set; }
         public string ModuleName { get; set; }
         public string LectureName { get; set; }
@@ -14,18 +16,17 @@
             LectureName = lectureName;
         }
 
-        public Module()
+        public static Module? FetchModule(string moduleName)
         {
+            return Modules.Find(x => x.ModuleCode == moduleName);
         }
 
-        public static Module FetchModule(string moduleName) => modules.Find(x => x.ModuleCode == moduleName);
-
-        public static void tempPop()
+        public Module? this[string modCode]
         {
-            modules.Add(new Module("APDS7311 ", "Application Development Security", "Molokomme,Itumeleng"));
-            modules.Add(new Module("OPSC7312 ", "Open Source Coding Intermediate ", "Moses Olaifa       "));
-            modules.Add(new Module("PROG7312 ", "Programming 3B                  ", "Francois Wessels   "));
-            modules.Add(new Module("XBCAD7319", "Work Integrated Learning        ", "Khoza, Lucas       "));
+            get
+            {
+                return Modules.Find(x => x.ModuleCode == modCode);
+            }
         }
 
         public override string? ToString() => ModuleCode;

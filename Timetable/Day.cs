@@ -1,50 +1,25 @@
-﻿using Microsoft.VisualBasic;
+﻿using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 
-namespace VarsityCalender.Modles
+namespace Timetable
 {
     public class Day
     {
-        // List of Items on a day
-        public List<ModuleSession> classes { get; set; } = new List<ModuleSession>();
-        public List<Pas> due { get; set; } = new List<Pas>();
+        public List<ModuleSession> Classes { get; set; } = new List<ModuleSession>();
+        public List<Pas> Assingments { get; set; } = new List<Pas>();
 
-        // Main id of a day is date
-        public DateTime date { get; set; }
+        public DateTime Date { get; set; }
 
         public Day() { }
-
         public Day(DateTime date)
         {
-            this.date = date;
+            Date = date;
         }
 
-        public static int weekOffSet() => DateAndTime.Weekday(DateTime.Now);
-        public int weekDayNum() => DateAndTime.DatePart(DateInterval.WeekOfYear, date);
-
-        public static List<Day> FetchDays()
-        {
-            List<Day> days = new List<Day>();
-            foreach (ModuleSession ms in ModuleSession.FetchModules())
-            {
-                Day create = days.Find(itemDay => itemDay.date.Date == ms.SessionDateTime.Date.Date);
-                if (create != null)
-                {
-                    create.classes.Add(ms);
-                }
-                else
-                {
-                    create = new Day(ms.SessionDateTime.Date);
-                    create.classes.Add(ms);
-                    days.Add(create);
-                }
-            }
-            return days;
-        }
-        public override string? ToString()
-        {
-            return $"{date.ToShortDateString()}: {date.DayOfWeek}\n";
-
-        }
+        public override string? ToString() => $"{Date.Day}\n";
     }
 }
 

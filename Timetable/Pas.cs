@@ -1,21 +1,23 @@
-﻿using System.IO;
+﻿using System.Diagnostics;
+using System.Globalization;
 
-namespace VarsityCalender.Modles
+namespace Timetable
 {
     public class Pas
     {
-        public string SISQualificationCode { get; set; }
-        public string ProgrammeCode { get; set; }
-        public string ModuleCode { get; set; }
-        public string ModuleName { get; set; }
-        public string AssessmentName { get; set; }
-        public string Semester { get; set; }
-        public DateTime AssessmentDate { get; set; }
-        public string AssessmentTime { get; set; }
-        public string SafeAssignRequirement { get; set; }
-        public string Formative { get; set; }
+        public static List<Pas> AllPas = new List<Pas>();
 
-        public static List<Pas> PasList = new List<Pas>();
+        public string   SISQualificationCode    { get; set; }
+        public string   ProgrammeCode           { get; set; }
+        public string   ModuleCode              { get; set; }
+        public string   ModuleName              { get; set; }
+        public string   AssessmentName          { get; set; }
+        public string   Semester                { get; set; }
+        public DateTime AssessmentDate          { get; set; }
+        public string   AssessmentTime          { get; set; }
+        public string   SafeAssignRequirement   { get; set; }
+        public string   Formative               { get; set; }
+
 
         public Pas() { }
 
@@ -33,52 +35,17 @@ namespace VarsityCalender.Modles
             Formative = formative;
         }
 
-        public static List<Pas> Retrive()
+        /*public Pas? this[DateTime date]
         {
-            List<Pas> assingments = new List<Pas>();
-            DirectoryInfo dir = new DirectoryInfo("C:\\Users\\jedix\\Desktop\\ProgramAssessmentShedule.csv");
-
-            StreamReader sr = new StreamReader(dir.FullName);
-            using (sr)
+            get
             {
-                while (!sr.EndOfStream)
-                {
-                    string[] line = sr.ReadLine().Split(",");
-                    Pas pas = new Pas();
-                    pas.SISQualificationCode = line[0];
-                    pas.ProgrammeCode = line[1];
-                    pas.ModuleCode = line[2];
-                    pas.ModuleName = line[3];
-                    pas.AssessmentName = line[4];
-                    pas.Semester = line[5];
-                    pas.AssessmentTime = line[7];
-                    pas.SafeAssignRequirement = line[8];
-                    pas.Formative = line[9];
-
-                    try
-                    {
-                        pas.AssessmentDate = Convert.ToDateTime(line[6]);
-                    }
-                    catch
-                    {
-                        pas.AssessmentDate = DateTime.MinValue;
-                    }
-                    assingments.Add(pas);
-                }
+                return AllPas.Find(p=> p.AssessmentDate.Date == date.Date);
             }
-            return assingments;
-        }
+        }*/
 
         public override string? ToString()
         {
-            string altEnd =$"{ModuleCode}\n" +
-                $"{AssessmentName}\n";
-
-            string fullEnd = $"{ProgrammeCode} {ModuleCode}\n" +
-                $" {ModuleName} \n" +
-                $"{AssessmentName} \n" +
-                $"{AssessmentDate}:{AssessmentTime} ";
-            return altEnd;
+            return $"{ModuleCode} : {AssessmentDate.Date}\n{AssessmentName} ";
         }
     }
 }
